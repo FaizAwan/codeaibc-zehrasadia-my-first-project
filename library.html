@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Library – StreamTube</title>
+  <meta name="description" content="Your StreamTube library: watch history, watch later and liked videos saved on this device.">
+  <link rel="canonical" href="https://example.com/library.html">
+  <meta name="robots" content="noindex, follow">
+  <meta property="og:title" content="Your Library – StreamTube">
+  <meta property="og:url" content="https://example.com/library.html">
+  <meta property="og:image" content="https://example.com/assets/og-image.svg">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="app-shell"></div>
+  <header class="topbar" id="topbar"></header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation"></aside>
+    <main id="main" class="main" tabindex="-1">
+      <div class="library-head">
+        <h1 class="page-title" id="library-title">Library</h1>
+        <button class="btn btn--ghost" id="clear-all" type="button">Clear all</button>
+      </div>
+      <nav class="tabs" id="library-tabs" role="tablist" aria-label="Library sections">
+        <button role="tab" data-tab="history" aria-selected="true" type="button">History</button>
+        <button role="tab" data-tab="watchLater" aria-selected="false" type="button">Watch later</button>
+        <button role="tab" data-tab="likes" aria-selected="false" type="button">Liked videos</button>
+      </nav>
+      <section id="library-list" class="result-list" aria-live="polite"></section>
+    </main>
+  </div>
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Mobile navigation"></nav>
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  <script type="module" src="js/pages/library.js"></script>
+</body>
+</html>

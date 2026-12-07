@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watch Video – StreamTube</title>
+  <meta name="description" content="Watch videos online on StreamTube, a video sharing platform. Like, comment and subscribe to channels.">
+  <link rel="canonical" href="https://example.com/watch.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="Watch Video – StreamTube">
+  <meta property="og:description" content="Watch videos online on StreamTube.">
+  <meta property="og:url" content="https://example.com/watch.html">
+  <meta property="og:image" content="https://example.com/assets/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Watch Video – StreamTube">
+  <meta name="twitter:image" content="https://example.com/assets/og-image.svg">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json" id="video-jsonld">{}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="app-shell"></div>
+  <header class="topbar" id="topbar"></header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation"></aside>
+    <main id="main" class="main main--watch" tabindex="-1">
+      <div class="watch-grid" id="watch-root">
+        <div class="watch-primary" id="watch-primary"></div>
+        <aside class="watch-secondary" id="watch-secondary" aria-label="Up next"></aside>
+      </div>
+    </main>
+  </div>
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Mobile navigation"></nav>
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  <script type="module" src="js/pages/watch.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "channels": [
+    { "id": "ch-aurora", "name": "Aurora Sound", "handle": "@aurorasound", "avatar": "", "color": "#6c5ce7", "subscribers": 184000, "banner": "", "about": "Ambient, lo-fi and cinematic music made for focus and late nights." },
+    { "id": "ch-pixelforge", "name": "Pixel Forge", "handle": "@pixelforge", "avatar": "", "color": "#00b894", "subscribers": 312000, "banner": "", "about": "Indie game reviews, speedruns and retro game development." },
+    { "id": "ch-dailybrief", "name": "Daily Brief", "handle": "@dailybrief", "avatar": "", "color": "#0984e3", "subscribers": 96000, "banner": "", "about": "Clear, balanced explainers on the day's most important stories." },
+    { "id": "ch-codeharbor", "name": "Code Harbor", "handle": "@codeharbor", "avatar": "", "color": "#e17055", "subscribers": 428000, "banner": "", "about": "Practical programming tutorials for web developers." },
+    { "id": "ch-sprintline", "name": "Sprintline", "handle": "@sprintline", "avatar": "", "color": "#fdcb6e", "subscribers": 151000, "banner": "", "about": "Match highlights, training tips and sports analysis." },
+    { "id": "ch-brightlab", "name": "Bright Lab", "handle": "@brightlab", "avatar": "", "color": "#e84393", "subscribers": 237000, "banner": "", "about": "Science and maths made simple, one experiment at a time." }
+  ]
+}

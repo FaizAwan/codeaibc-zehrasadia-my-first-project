@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search Videos – StreamTube</title>
+  <meta name="description" content="Search videos on StreamTube by title, channel or category and filter by upload date, duration and sort order.">
+  <link rel="canonical" href="https://example.com/search.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Search Videos – StreamTube">
+  <meta property="og:description" content="Search and filter videos on StreamTube.">
+  <meta property="og:url" content="https://example.com/search.html">
+  <meta property="og:image" content="https://example.com/assets/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="app-shell"></div>
+  <header class="topbar" id="topbar"></header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation"></aside>
+    <main id="main" class="main" tabindex="-1">
+      <h1 class="page-title" id="search-title">Search</h1>
+      <form class="search-filters" id="search-filters" aria-label="Search filters">
+        <label>Upload date
+          <select name="date" id="filter-date">
+            <option value="any">Any time</option>
+            <option value="week">This week</option>
+            <option value="month">This month</option>
+            <option value="year">This year</option>
+          </select>
+        </label>
+        <label>Duration
+          <select name="duration" id="filter-duration">
+            <option value="any">Any</option>
+            <option value="short">Under 4 min</option>
+            <option value="medium">4–20 min</option>
+            <option value="long">Over 20 min</option>
+          </select>
+        </label>
+        <label>Sort by
+          <select name="sort" id="filter-sort">
+            <option value="relevance">Relevance</option>
+            <option value="date">Upload date</option>
+            <option value="views">View count</option>
+          </select>
+        </label>
+      </form>
+      <section id="search-results" class="result-list" aria-live="polite"></section>
+    </main>
+  </div>
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Mobile navigation"></nav>
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  <script type="module" src="js/pages/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Channel – StreamTube</title>
+  <meta name="description" content="Browse a creator channel on StreamTube, see its videos, playlists and subscriber count.">
+  <link rel="canonical" href="https://example.com/channel.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Channel – StreamTube">
+  <meta property="og:description" content="Creator channels on StreamTube.">
+  <meta property="og:url" content="https://example.com/channel.html">
+  <meta property="og:image" content="https://example.com/assets/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="app-shell"></div>
+  <header class="topbar" id="topbar"></header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation"></aside>
+    <main id="main" class="main" tabindex="-1" id-root="channel-root">
+      <div id="channel-root"></div>
+    </main>
+  </div>
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Mobile navigation"></nav>
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  <script type="module" src="js/pages/channel.js"></script>
+</body>
+</html>
