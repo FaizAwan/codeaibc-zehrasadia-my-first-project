@@ -11,7 +11,7 @@ const MAX_HISTORY = 200;
 
 function setMeta(video, ch) {
   const url = `https://example.com/watch.html?v=${encodeURIComponent(video.id)}`;
-  document.title = `${video.title} – StreamTube`;
+  document.title = `${video.title} – Dia Abbas`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', video.description.slice(0, 155));
   document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
   document.querySelector('meta[property="og:title"]')?.setAttribute('content', video.title);
@@ -27,8 +27,7 @@ function setMeta(video, ch) {
     thumbnailUrl: [video.thumbnail],
     uploadDate: video.uploadDate,
     duration: `PT${Math.floor(video.duration / 60)}M${video.duration % 60}S`,
-    contentUrl: video.src,
-    embedUrl: url,
+    embedUrl: video.youtube ? `https://www.youtube-nocookie.com/embed/${video.id}` : url,
     interactionStatistic: { '@type': 'InteractionCounter', interactionType: 'https://schema.org/WatchAction', userInteractionCount: video.views },
     author: { '@type': 'Person', name: ch.name }
   };
@@ -76,22 +75,22 @@ async function init() {
 
   const liked = getItem('likes').includes(video.id);
   const subbed = getItem('subscriptions').includes(ch.id);
+  const channelName = video.youtube ? 'YouTube' : ch.name;
 
   primary.innerHTML = `
     <div id="player" aria-label="Video player"></div>
     <h1 class="watch-title">${escapeHtml(video.title)}</h1>
     <div class="watch-channel-row">
       <div class="channel-info">
-        <a href="channel.html?id=${encodeURIComponent(ch.id)}">${avatarHtml(ch)}</a>
+        ${avatarHtml(ch)}
         <div>
-          <a class="channel-info__name" href="channel.html?id=${encodeURIComponent(ch.id)}">${escapeHtml(ch.name)}</a>
-          <span class="channel-info__subs" id="sub-count">${formatViews(ch.subscribers + (subbed ? 1 : 0))} subscribers</span>
+          <span class="channel-info__name">${escapeHtml(channelName)}</span>
+          <span class="channel-info__subs">${video.youtube ? 'Watching on YouTube' : formatViews(ch.subscribers + (subbed ? 1 : 0)) + ' subscribers'}</span>
         </div>
-        <button class="btn subscribe-btn ${subbed ? 'is-subscribed' : 'btn--primary'}" id="sub-btn" type="button" aria-pressed="${subbed}" style="margin-left:8px">${subbed ? 'Subscribed' : 'Subscribe'}</button>
+        ${video.youtube ? '' : `<button class="btn subscribe-btn ${subbed ? 'is-subscribed' : 'btn--primary'}" id="sub-btn" type="button" aria-pressed="${subbed}" style="margin-left:8px">${subbed ? 'Subscribed' : 'Subscribe'}</button>`}
       </div>
       <div class="action-row">
-        <button class="btn btn--subtle btn--sm ${liked ? 'btn--active' : ''}" id="like-btn" type="button" aria-pressed="${liked}">${icon('thumbUp')}<span id="like-count">${formatViews(video.views > 0 ? (liked ? 1 : 0) + Math.round(video.views / 100) : 0)}</span></button>
-        <button class="btn btn--subtle btn--sm" id="dislike-btn" type="button" aria-pressed="false" aria-label="Dislike">${icon('thumbDown')}</button>
+        <button class="btn btn--subtle btn--sm ${liked ? 'btn--active' : ''}" id="like-btn" type="button" aria-pressed="${liked}">${icon('thumbUp')}<span>Like</span></button>
         <button class="btn btn--subtle btn--sm" id="share-btn" type="button">${icon('share')}<span>Share</span></button>
         <div style="position:relative">
           <button class="btn btn--subtle btn--sm" id="save-btn" type="button" aria-haspopup="true" aria-expanded="false">${icon('playlist')}<span>Save</span></button>
@@ -106,35 +105,23 @@ async function init() {
     </div>
     <section class="comments" aria-labelledby="comments-h"></section>`;
 
-  mountPlayer(document.getElementById('player'), video.src, video.thumbnail, video.title);
+  mountPlayer(document.getElementById('player'), video.src, video.thumbnail, video.title, video.youtube ? video.id : '');
 
   const likeBtn = document.getElementById('like-btn');
-  const dislikeBtn = document.getElementById('dislike-btn');
   likeBtn.addEventListener('click', () => {
     const on = toggleList('likes', video.id);
     likeBtn.classList.toggle('btn--active', on);
     likeBtn.setAttribute('aria-pressed', String(on));
-    const countEl = document.getElementById('like-count');
-    countEl.textContent = formatViews(Math.round(video.views / 100) + (on ? 1 : 0));
-    if (on) { dislikeBtn.setAttribute('aria-pressed', 'false'); dislikeBtn.classList.remove('btn--active'); }
     toast(on ? 'Added to liked videos' : 'Removed from liked videos', 'success');
-  });
-  dislikeBtn.addEventListener('click', () => {
-    const on = dislikeBtn.getAttribute('aria-pressed') !== 'true';
-    dislikeBtn.setAttribute('aria-pressed', String(on));
-    dislikeBtn.classList.toggle('btn--active', on);
-    if (on && likeBtn.getAttribute('aria-pressed') === 'true') toggleList('likes', video.id) && 0;
-    if (on) { likeBtn.setAttribute('aria-pressed', 'false'); likeBtn.classList.remove('btn--active'); }
   });
 
   const subBtn = document.getElementById('sub-btn');
-  subBtn.addEventListener('click', () => {
+  subBtn?.addEventListener('click', () => {
     const on = toggleList('subscriptions', ch.id);
     subBtn.textContent = on ? 'Subscribed' : 'Subscribe';
     subBtn.classList.toggle('is-subscribed', on);
     subBtn.classList.toggle('btn--primary', !on);
     subBtn.setAttribute('aria-pressed', String(on));
-    document.getElementById('sub-count').textContent = `${formatViews(ch.subscribers + (on ? 1 : 0))} subscribers`;
     toast(on ? `Subscribed to ${ch.name}` : `Unsubscribed from ${ch.name}`, 'success');
     import('../core/ui.js').then(m => m.renderSubList());
   });
@@ -164,8 +151,8 @@ async function init() {
     <div class="up-next-list">${data.videos.filter(v => v.id !== video.id).slice(0, 14).map(v => {
       const c = getChannel(data, v.channelId);
       return `<a class="up-next-item" href="watch.html?v=${encodeURIComponent(v.id)}">
-        <div class="thumb-wrap"><img src="${v.thumbnail}" width="640" height="360" alt="" loading="lazy"><span class="duration-badge">${formatDuration(v.duration)}</span></div>
-        <div><p class="up-next-item__title">${escapeHtml(v.title)}</p><p class="up-next-item__meta">${escapeHtml(c.name)}<br>${formatViews(v.views)} views · ${timeAgo(v.uploadDate)}</p></div>
+        <div class="thumb-wrap"><img src="${v.thumbnail}" width="640" height="360" alt="" loading="lazy"><span class="duration-badge">${v.duration ? formatDuration(v.duration) : 'YouTube'}</span></div>
+        <div><p class="up-next-item__title">${escapeHtml(v.title)}</p><p class="up-next-item__meta">${escapeHtml(v.youtube ? 'YouTube' : c.name)}<br>${formatViews(v.views)} views · ${timeAgo(v.uploadDate)}</p></div>
       </a>`;
     }).join('')}</div>`;
 }

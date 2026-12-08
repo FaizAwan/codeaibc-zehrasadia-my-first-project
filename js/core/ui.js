@@ -35,9 +35,9 @@ export function renderShell() {
   if (top) {
     top.innerHTML = `
       <button class="icon-btn" id="menu-btn" type="button" aria-label="Toggle sidebar" aria-expanded="true" aria-controls="sidebar">${icon('menu')}</button>
-      <a class="brand" href="index.html" aria-label="StreamTube home">
+      <a class="brand" href="index.html" aria-label="Dia Abbas home">
         <img src="assets/logo.svg" width="32" height="32" alt="" aria-hidden="true">
-        <span class="brand__text">StreamTube</span>
+        <span class="brand__text">Dia Abbas</span>
       </a>
       <div class="topbar__spacer"></div>
       <div class="search" id="search-root" role="search"></div>
@@ -154,7 +154,7 @@ export function renderSearchBar(initial = '') {
   root.innerHTML = `
     <form class="search__form" action="search.html" method="get" role="search">
       <label class="sr-only" for="search-input">Search videos</label>
-      <input class="search__input" id="search-input" name="q" type="search" autocomplete="off" placeholder="Search StreamTube" value="${escapeHtml(initial)}" aria-controls="suggest" aria-autocomplete="list" aria-expanded="false">
+      <input class="search__input" id="search-input" name="q" type="search" autocomplete="off" placeholder="Search Dia Abbas" value="${escapeHtml(initial)}" aria-controls="suggest" aria-autocomplete="list" aria-expanded="false">
       <button class="search__clear" type="button" aria-label="Clear search" hidden>${icon('x')}</button>
       <button class="search__submit" type="submit" aria-label="Search">${icon('search')}</button>
     </form>

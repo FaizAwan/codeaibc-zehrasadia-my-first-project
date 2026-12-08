@@ -1,8 +1,20 @@
-/** Video player with keyboard shortcuts: K/Space play, J/L seek, M mute, F fullscreen. */
+/** Player: YouTube videos embed via iframe; uploaded videos use HTML5 <video> with shortcuts. */
 import { icon } from './icons.js';
 import { formatDuration } from './format.js';
 
-export function mountPlayer(container, src, poster = '', title = 'Video') {
+export function mountPlayer(container, src, poster = '', title = 'Video', youtubeId = '') {
+  if (youtubeId) {
+    container.innerHTML = `
+      <div class="player-wrap player-wrap--yt">
+        <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId)}?rel=0"
+          title="${title.replace(/"/g, '')}" loading="lazy" allowfullscreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          style="width:100%;height:100%;border:0"></iframe>
+      </div>
+      <p class="player-shortcuts">Video provided by YouTube. Use the player controls inside the video.</p>`;
+    return null;
+  }
+
   container.innerHTML = `
     <div class="player-wrap" tabindex="-1">
       <video id="sv" src="${src}" poster="${poster}" preload="metadata" playsinline aria-label="${title.replace(/"/g, '')}">

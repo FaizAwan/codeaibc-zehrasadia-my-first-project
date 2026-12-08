@@ -8,6 +8,6 @@
   <rect width="1200" height="630" fill="url(#bg)"/>
   <rect x="120" y="200" width="200" height="200" rx="40" fill="#ff7a59"/>
   <path d="M190 270v80l70-40z" fill="#fff"/>
-  <text x="380" y="300" font-family="Inter, Arial, sans-serif" font-size="96" font-weight="700" fill="#ffffff">StreamTube</text>
+  <text x="380" y="300" font-family="Inter, Arial, sans-serif" font-size="96" font-weight="700" fill="#ffffff">Dia Abbas</text>
   <text x="380" y="370" font-family="Inter, Arial, sans-serif" font-size="36" fill="#c9ccd6">Watch, share and discover videos</text>
 </svg>

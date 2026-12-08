@@ -1,5 +1,6 @@
 /**
- * Generates original, royalty-free SVG thumbnails from a seed and colours.
+ * Thumbnails: YouTube videos use their real i.ytimg.com thumbnail.
+ * Uploaded videos fall back to a generated SVG placeholder.
  */
 import { channelColor } from './format.js';
 
@@ -16,22 +17,19 @@ function hash(str) {
 }
 
 export function thumbFor(video) {
+  if (video.youtube && video.id) return `https://i.ytimg.com/vi/${encodeURIComponent(video.id)}/hqdefault.jpg`;
   const seed = hash(video.id || video.title || 'x');
   const [a, b] = PALETTES[seed % PALETTES.length];
   const label = (video.category || 'Video').replace(/[<&>"']/g, '');
-  const shapeX = 60 + (seed % 400);
-  const shapeY = 40 + ((seed >> 3) % 120);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
   <rect width="640" height="360" fill="url(#g)"/>
-  <circle cx="${shapeX}" cy="${shapeY}" r="90" fill="#ffffff" fill-opacity="0.18"/>
-  <circle cx="${600 - shapeX / 2}" cy="${300 - shapeY / 3}" r="130" fill="#000000" fill-opacity="0.12"/>
   <text x="32" y="330" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#ffffff" fill-opacity="0.9">${label}</text>
 </svg>`;
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
 
 export function fallbackChannel(id) {
-  return { id, name: 'Unknown channel', handle: '@unknown', subscribers: 0, color: channelColor(id), about: '' };
+  return { id, name: 'YouTube', handle: '@youtube', subscribers: 0, color: channelColor(id), about: '' };
 }
